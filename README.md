@@ -4,7 +4,7 @@ Ruleline lets you build a trading strategy without writing code and compare it w
 
 ## Try your first backtest
 
-1. Open `index.html` in a browser. No installation or account is required.
+1. **[Launch Ruleline](https://yash503.github.io/trading-backtester/)** or open `index.html` locally. No installation or account is required.
 2. In **Strategy Builder**, keep **Classic crossover** and click **Run backtest**. The demo starts with $10,000 and zero trading costs.
 3. In **Backtester**, compare **Total return** with **Buy & hold**. Switch the chart from **Portfolio** to **Drawdown** to see how far the strategy fell from its previous peak.
 4. Choose **Medium** under **Trading costs** and run again with the same dates. This adds a $1 fee per fill and 5 basis points (0.05%) of slippage to each purchase and sale. Compare the two runs to see how costs affect the result.
