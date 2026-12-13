@@ -1,41 +1,68 @@
 # Ruleline
 
-Build trading rules visually and compare a virtual portfolio with buying and holding one US stock.
+Ruleline lets you build a trading strategy without writing code and compare it with buying and holding the same stock. Use fictional prices to learn the controls or import daily prices for one US stock. The simulation runs in your browser.
 
-## First run
+## Try your first backtest
 
-Open **index.html** in a modern browser. No installation or credentials are required. Choose **Run backtest** to try a $10,000 portfolio on fictional weekday prices. In **Backtester**, change the dates, capital, fixed dollar fee or slippage in basis points, then rerun. Hover over the plot to inspect a session. Use the chart menu for price and drawdown.
+1. Open `index.html` in a browser. No installation or account is required.
+2. In **Strategy Builder**, keep **Classic crossover** and click **Run backtest**. The demo starts with $10,000 and zero trading costs.
+3. In **Backtester**, compare **Total return** with **Buy & hold**. Switch the chart from **Portfolio** to **Drawdown** to see how far the strategy fell from its previous peak.
+4. Choose **Medium** under **Trading costs** and run again with the same dates. This adds a $1 fee per fill and 5 basis points (0.05%) of slippage to each purchase and sale. Compare the two runs to see how costs affect the result.
 
-**Strategy Builder** starts with the classic 20/50 simple moving average crossover. Try fast (5/20), slow (50/200), price trend (close crossing above the 50-session average) or mean reversion (close crossing below the 20-session average). The reverse crossing exits. Slow needs at least 202 rows for a possible fill. Selecting a card replaces unsaved edits.
+**Synthetic demo** uses fictional weekday prices, including market holidays. Import historical data before drawing conclusions about a particular stock.
 
-**Trading costs** start at Zero ($0, 0 bps). Compare Low ($0, 1 bp), Medium ($1, 5 bps) and High ($5, 20 bps), or edit either field for Custom. These illustrative scenarios apply to each fill in both portfolios. One basis point is 0.01%. Medium costs $6 on a $10,000 purchase before rounding to whole units.
+## Build a strategy
 
-**Editing and saving** Drag conditions to the buy or sell branch, or select a branch and click a condition. Use 1 for daily close. AND requires every rule on the branch, OR requires any one. A crossing requires a change from below or equal to above, or the reverse. A level condition can stay true for many sessions. Save stores one versioned strategy locally, replacing the previous save. Browser storage on file URLs varies. Imported prices and run settings are session-only.
+Choose an example to edit or select **Blank canvas** to start from scratch. Choosing an example replaces your current edits. Each moving average is the simple average of the closing prices over the selected number of sessions.
 
-## Historical prices
+| Example | Buy when | Sell when |
+| --- | --- | --- |
+| Classic crossover | The 20-session average crosses above the 50 | It crosses back below |
+| Fast crossover | The 5-session average crosses above the 20 | It crosses back below |
+| Slow crossover | The 50-session average crosses above the 200 | It crosses back below |
+| Price trend | The close crosses above the 50-session average | It crosses back below |
+| Mean reversion | The close crosses below the 20-session average | It crosses back above |
 
-Import one unquoted CSV per instrument. File name identifies the instrument. Include earlier rows for indicator warm-up. Example fictional input follows.
+Drag a rule block onto **Buy** or **Sell**, or select a branch and click a block. Add at least one condition to each branch. Use two different whole periods from 1 to 500. A period of 1 means the closing price.
+
+- **Crosses above** fires only on the session the first value moves above the second. **Is above** stays true on every session it remains higher. The same distinction applies to **below**.
+- **AND** requires every condition on that branch to be true on the same session. **OR** requires any one.
+- Set the percentage of cash to spend on entry. Ruleline holds one long position at a time and sells the entire position on exit.
+
+For example, add **1 is above 200** to the classic buy branch and choose **AND**. The 20/50 crossover now triggers a purchase only if the stock also closes above its 200-session average that day.
+
+**Save strategy** stores one set of rules and the position size in this browser. Saving again replaces it. Use **Load saved** to restore it. Imported prices, dates, capital and costs are session-only.
+
+## Import daily prices
+
+Click **Import CSV** and select an unquoted file for one stock. The filename identifies the instrument. This short example shows the format.
 
 ```csv
 Date,Open,Close
 2024-01-02,100,102
 2024-01-03,103,101
+2024-01-04,101,104
 ```
 
-Use consistently adjusted prices. If Adj Close or adjusted_close is present, provide raw open and close. The engine multiplies open by adjusted close divided by raw close and uses adjusted close as the closing price. This approximates total-return exposure in adjusted units. Historical share counts and fees can differ from a raw-share ledger. No dividends or splits are applied separately.
+Use unique weekday dates in YYYY-MM-DD format and positive prices. Include earlier sessions so the averages are ready at the start of your test. The 20/50 strategy needs 51 rows to evaluate its first signal and a 52nd row to fill it. The 50/200 strategy needs at least 202 rows for a fill.
 
-Optional **history.py** uses the [EODHD daily endpoint](https://eodhd.com/financial-apis/api-for-historical-data-and-volumes). With Python 3.9+ and an authorised EODHD_TOKEN environment variable, run `python3 history.py AAPL` and import the resulting file. Without a token the script tries demo access. It requests history from January 1990, excluding today before 6 pm New York time. Verify the returned coverage and completed sessions. Access depends on provider, symbol and plan. Keep credentials and licensed files private.
+If you include **Adj Close** or **adjusted_close**, supply raw Open and Close. Ruleline scales the open by adjusted close divided by raw close and uses the adjusted close for signals and valuation. Otherwise, use consistently adjusted prices. Dividends and splits are not applied separately.
 
-## Simulation
+Files stay in your browser. Check for missing sessions before importing. Ruleline treats the next available row as the next trading session, even across unexpected gaps.
 
-The static interface in app.js passes two fixed branches to engine.js. This limits graph complexity and prevents cycles. No server receives imported files. The engine waits for the longest lookback plus one observation. Only closes inside the test generate orders. Conflicting signals cancel. A buy while flat uses a percentage of available cash including fees. A sell closes the entire position. Orders fill at the next supplied open with adverse slippage, subject to affordability. The benchmark invests at the first selected open with the same costs. Cash earns no interest.
+## Read the results
 
-Equity equals cash plus holdings at each close. Return compares ending equity with initial capital. Maximum drawdown measures the largest proportional fall from a running peak including initial capital. Win rate counts profitable round trips after costs and excludes open positions. Display amounts are rounded.
+- **Portfolio** compares your account value at each close with buying and holding from the first selected open. Both portfolios pay the same fee and slippage rates. **Excess return** is the difference in their returns in percentage points.
+- **Price** shows the stock's closing price. Hover over a chart or focus it and use the left and right arrow keys to inspect individual sessions.
+- **Maximum drawdown** measures the largest percentage decline from a previous portfolio peak, starting with your initial capital. **Win rate** counts profitable completed trades after costs and excludes open positions.
+- **Trade history** shows the signal date, execution date, units, fill price, fee, remaining cash and realised profit or loss. Filter by buys or sells to check individual orders.
 
-## Verification and release priorities
+Signals are evaluated at the close and fill at the next available open within the test period. Slippage raises purchase prices and lowers sale prices. Opposing signals cancel. If you see no fills, check for a crossover after warm-up, enough cash for a whole unit plus fees, and a session after the signal. Open positions are valued at the final close.
 
-Run `node --test` with Node 22 or newer. The hand-worked case buys 100 units at $100 and sells at $110, ending at $11,000. GitHub Actions also serves smoke.html to exercise synthetic drag events and chart rendering.
+## Optional local tools
 
-Before publishing real results, verify source rights and session completeness against an exchange calendar, reconcile corporate actions independently, and check browser interactions on desktop and mobile. The importer rejects invalid rows but cannot distinguish missing sessions from closures. The synthetic generator includes weekday holidays. Single-stock selection can introduce survivorship bias. No live orders, leverage, shorting or portfolio optimisation.
+With Python 3.9 or later, run `python3 history.py AAPL` to request daily prices from [EODHD](https://eodhd.com/financial-apis/api-for-historical-data-and-volumes), then import the CSV. The script uses the EODHD_TOKEN environment variable or tries demo access. Coverage depends on your plan. Keep credentials and licensed data private.
 
-Educational simulation only. Past performance does not guarantee future results.
+Run `node --test` with Node.js 22 or later to check the engine. Open `smoke.html` locally to exercise the interface.
+
+Ruleline is an educational simulator. It cannot place live orders, borrow funds or sell short. Simulated returns do not predict future performance.
