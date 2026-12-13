@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruleline · Trading Backtester</title><link rel="stylesheet" href="style.css">
+<header><strong><i>⌁</i> Ruleline</strong><nav><button id="build">Strategy Builder</button><button id="test">Backtester</button></nav><small>● &nbsp; Virtual portfolio</small></header>
+<main>
+<section class="row"><h1 id="heading">Moving average crossover</h1><button id="go" class="primary">Run backtest →</button></section>
+<div class="row data"><b id="asset"></b><span id="range"></span><button id="sample">Synthetic demo</button><button id="load">↑ Import CSV</button><input type="file" hidden id="file" accept=".csv"></div>
+<details><summary>Data requirements &amp; simulation assumptions</summary>
+One US stock per file. Use unquoted Date, Open, Close columns with YYYY-MM-DD dates and consistently adjusted prices. With Adj Close or adjusted_close, supply raw Open and Close. Both prices are then scaled by adjusted / raw close. Units are adjusted shares. No separate dividend payments. Verify complete sessions before importing. Missing rows are skipped, including unexpected gaps. Demo prices are fictional weekdays including holidays.<br>
+Signals at close fill at the following row’s open. Whole units, one long position, no borrowing. Conflicting signals cancel. Buy-and-hold enters on the first open with identical costs. Open holdings use the last close. Drawdown uses closing values and the starting balance as the initial peak. Win rate counts profitable closed trades after costs. Excess return is the strategy return minus buy &amp; hold in percentage points. 10 bps of slippage equals 0.10%. All conditions wait for the longest period plus one session.</details>
+<p role="alert" id="error"></p>
+<div id="editor">
+<section class="gallery">
+<div class="row"><h3>Example strategies</h3><span>Choose a starting point · All rules are editable</span></div>
+<div id="examples"></div><p id="description" role="status"></p></section>
+<aside><h3>Rule blocks</h3><p>Drag a block into either branch or click it to add to the selected branch.</p>
+<select id="target" aria-label="Selected branch"><option value="buy">Buy branch</option><option value="sell">Sell branch</option></select>
+<div id="library"></div><hr><button id="save">Save strategy</button><button id="restore">Load saved</button><button id="reset">Reset to 20 / 50</button><button id="clear">Blank canvas</button><p id="status" role="status"></p></aside>
+<article><div class="source">Daily close</div><div id="canvas"></div>
+<p>Set a period to 1 for the closing price. A crossover fires only when the order changes. Click the grip to switch branches or drag to move a rule. Saving stores rules and position size only. It replaces the previous strategy in this browser.</p></article></div>
+<div id="results" hidden>
+<section class="settings"><h3 id="strategyName"></h3><div class="inputs">
+<label>Start date<input type="date" id="start"></label><label>End date<input type="date" id="end"></label><label>Capital ($)<input type="number" id="capital" value="10000"></label></div><h3>Trading costs</h3>
+<div id="costs"></div><div class="inputs charges"><label>Fee per fill ($)<input type="number" id="fee" min="0" step="any" value="0"></label><label>Slippage (bps)<input type="number" id="bps" min="0" max="1000" step="any" value="0"></label></div>
+<p><b id="estimate" role="status"></b> Illustrative assumptions per purchase or sale. Slippage raises buy prices and lowers sell prices. 1 bp = 0.01%.</p></section>
+<p id="prompt">Run a backtest to compare your strategy with buy &amp; hold.</p><div id="report" hidden><div id="metrics"></div>
+<section class="panel"><div class="row"><h3>Performance</h3><select id="mode" aria-label="Chart"><option>Portfolio</option><option>Price</option><option>Drawdown</option></select></div>
+<p id="legend"></p><div id="readout" role="status"></div><div id="plot" tabindex="0" aria-label="Inspect sessions with left and right arrow keys"></div><p id="summary"></p></section>
+<section class="panel"><div class="row"><h3 id="count"></h3><select id="filter" aria-label="Filter fills"><option value="">All fills</option><option value="Buy">Buys</option><option value="Sell">Sells</option></select></div><p id="empty"></p><div class="scroll"><table><thead><tr><th>Signal</th><th>Fill</th><th>Side</th><th>Units</th><th>Price</th><th>Fee</th><th>Cash</th><th>Realised P/L</th></tr></thead><tbody></tbody></table></div></section></div></div>
+<footer>Educational simulation only. No real orders are placed. Simulated results do not guarantee future performance.</footer></main>
+<script src="engine.js"></script><script src="app.js"></script></html>

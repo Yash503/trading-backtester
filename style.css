@@ -1,0 +1,170 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fcfdfc;color:#192f2c;font:15px system-ui}
+header,.row,nav,.inputs,#metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{background:#122f2a;color:white;padding:14px 5%}
+strong{font-size:23px;letter-spacing:-1px}
+i{color:#a4f0bc;font-size:30px}
+small{color:#a4f0bc}
+button,input,select{border:1px solid #d8dfda;background:white;border-radius:7px;color:inherit}
+button,input,select{font:inherit;padding:10px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{font-weight:600;font-size:14px}
+nav button{background:none;border:0;color:#cad8d5}
+nav .active{background:#315149;color:white}
+.primary{background:#08785a;color:white;padding:14px 24px}
+button:hover{box-shadow:0 0 0 2px #65c49d}
+main{width:min(1180px,94%);margin:28px auto}
+h1{letter-spacing:-1.3px;font-size:clamp(24px,3vw,34px)}
+h3{margin:0 0 12px}
+.data{padding:12px 0;border-block:1px solid #e2e9e6}
+.data span{margin-right:auto}
+p,details,footer,.data span,label{color:#556964;font-size:13px;line-height:1.65}
+details,footer{margin:16px 0}
+#error{color:#ae3525;font-weight:bold}
+#editor:not([hidden]){display:grid;grid-template-columns:210px 1fr;gap:16px}
+article{padding:20px}
+aside button,aside select{width:100%;margin:4px 0;text-align:left}
+hr{border:0;border-top:1px solid #ddd;margin:20px 0}
+article{background:#f1f5f3;border-radius:14px;text-align:center;overflow:auto}
+.source,.action{background:#193c36;color:white;padding:13px;border-radius:7px;width:fit-content;margin:auto;font-weight:600}
+.source:after,.branch:before,.rule:after{content:'';display:block;width:2px;height:24px;background:#86a49b;position:absolute;left:50%;top:100%}
+.source,.branch,.rule{position:relative}
+#canvas{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px auto;position:relative}
+#canvas:before{content:'';position:absolute;left:24%;right:24%;height:2px;background:#86a49b}
+.branch{padding-top:24px;min-width:0}
+.branch:before{top:0}
+.rule{margin:0 auto 24px;background:white;border:1px solid #bdd1c8;border-radius:12px;padding:12px;}
+.rule input,.action input{width:70px;padding:7px}
+.rule select{margin:8px auto;display:block;background:#f6f9f7}
+.rule button{padding:4px 9px}
+.grip,#library button{cursor:grab}
+.drop{border:1px dashed #8caaa0;background:#f2f7f3}
+.action{background:#d2f4e4;color:#126346}
+.sell .action{background:#ffe4db;color:#a54225}
+.over{outline:2px dashed #08785a}
+.inputs label,#metrics div{flex:1;min-width:135px}
+.inputs input{display:block;width:100%;font-size:15px}
+#metrics,.panel{margin-top:18px}
+#metrics div{font-size:13px}
+#metrics b{display:block;font-size:22px;margin-top:7px}
+svg{width:100%;display:block;touch-action:pan-y}
+#readout,table{font:13px monospace}
+.scroll{overflow:auto;max-height:400px}
+table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #eee}
+th{position:sticky;top:0;background:white}
+
+@media(max-width:850px){#editor:not([hidden]){display:block}
+aside{margin-bottom:12px}
+aside button,aside select{width:auto}
+header small{display:none}
+article{padding:8px}
+.rule{padding:6px}
+.rule input{width:60px}
+#canvas{gap:6px}
+.action{padding:7px}
+}
+
+body{font-variant-numeric:tabular-nums}
+#asset,#metrics b{overflow-wrap:anywhere}
+h1{margin:12px 0 18px}
+.panel,#metrics,footer{border-top:1px solid #dce5df;padding:20px 0 0}
+#metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;color:#546961}
+#metrics div,.inputs label{min-width:0}
+#metrics b{font-size:clamp(17px,1.65vw,22px);color:#142f29;letter-spacing:-.5px}
+.inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.inputs input{margin-top:4px;color:#192f2c}
+.panel h3{margin:0;letter-spacing:-.4px}
+#readout{min-height:24px;line-height:1.7}
+#legend{margin-bottom:4px}
+#plot{cursor:crosshair;touch-action:pan-y}
+#summary{margin-bottom:0}
+.Buy,.gain{color:#08785a}
+.Sell,.loss{color:#b34623}
+table{font:14px system-ui;font-variant-numeric:tabular-nums}
+th{color:#586b65;font-weight:500;background:#f3f7f5}
+td button,aside button:not(#save){border:0;background:transparent}
+td button{padding:2px;color:#166551;text-decoration:underline;text-underline-offset:3px}
+tbody tr:hover,aside button:hover{background:#edf6f1}
+aside button:hover{box-shadow:none}
+#library{margin-top:8px}
+#save{color:#08785a;text-align:center}
+:focus-visible{outline:2px solid #177761;outline-offset:2px}
+@media(max-width:960px){
+  #metrics,.inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  main{width:92%;margin-top:14px}
+  header{padding:12px 4%;gap:5px}
+  nav{width:100%;gap:2px}
+  nav button{flex:auto;padding:9px 5px}
+  .primary{width:100%;margin-bottom:12px}
+  h1{margin:8px 0}
+  .data{gap:6px}
+  .data span,#asset{width:100%}
+  #canvas{grid-template-columns:1fr;margin:6px auto;gap:20px}
+  #canvas:before,.source:after,.branch:before{display:none}
+  .branch{padding-top:6px}
+  #metrics,.inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+  .inputs input{padding:7px 3px;font-size:14px;min-width:0}
+  #metrics b{margin-top:2px}
+  #readout{min-height:46px}
+  .panel .row{gap:6px}
+  .panel h3{font-size:16px}
+}
+
+/* Workspace */
+body{background:#f3f6f8;color:#182f36}
+header{background:#102c32;padding:14px max(4%,calc(50% - 590px))}
+header i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#91f2cc;color:#173831;line-height:1}
+nav{background:#092329;border-radius:11px;padding:4px;gap:3px}
+nav .active{background:#345159}
+header :focus-visible{outline-color:#acffde}
+.primary{background:#006e58;box-shadow:0 4px 10px #006e5825;border-radius:10px}
+.data,.settings,.panel,#metrics div,aside,.gallery,article{
+  background:white;border:1px solid #dce5e7;border-radius:16px;padding:18px;
+  box-shadow:0 3px 8px #183b4606
+}
+.data{padding:10px 16px}
+#asset{background:#e3f7ef;color:#08654d;padding:7px 10px;border-radius:8px;font-size:13px}
+details{margin:10px 4px 18px}
+.gallery{grid-column:1/-1}
+.gallery h3,.settings p,.gallery p{margin:0}
+.gallery .row span,.gallery button span,#costs span{font-size:13px;font-weight:450;color:#536670}
+#examples,#costs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+#examples button,#costs button{position:relative;text-align:left;background:#f8fafb;padding:14px;border-radius:11px;border-color:#dae4e8}
+#examples svg{width:64px;margin-bottom:10px;color:#08785a}
+#examples span,#costs span{display:block;margin-top:4px}
+:is(#examples,#costs) button[aria-pressed=true]{background:#e8faf3;border-color:#078266;box-shadow:inset 0 0 0 1px #078266;color:#005d48}
+:is(#examples,#costs) button[aria-pressed=true]:after{content:'✓';position:absolute;right:9px;top:9px;background:#08785a;color:white;border-radius:50%;width:18px;text-align:center;line-height:18px;font-size:12px}
+article{background:radial-gradient(#d1dee1 1px,transparent 1px) 0 0/16px 16px,#edf3f5}
+.rule{box-shadow:0 5px 12px #1536410a;border-color:#cddcde}
+.buy .grip{background:#e3f7ed;color:#006448;border:none}
+.sell .grip{background:#fff0e9;color:#a73c1a;border:none}
+.buy .grip:before{content:'Buy · '}
+.sell .grip:before{content:'Sell · '}
+.inputs{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
+.charges{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
+#metrics{padding:0;border:0;align-items:stretch}
+#metrics div{padding:14px}
+#metrics div:first-child,#metrics div:first-child b{background:#15373b;color:white}
+#metrics div:nth-child(3){border-bottom:3px solid #6655bd}
+#metrics div:nth-child(2){border-bottom:3px solid #08785a}
+@media(max-width:850px){
+  .gallery{margin-bottom:14px}
+  #examples,#costs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  aside button{margin-right:4px}
+}
+@media(max-width:600px){
+  .gallery,article,aside,.settings,.panel,#metrics div{padding:12px}
+  #examples,#costs,.inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #examples button,#costs button{padding:10px 7px;font-size:13px}
+  #examples svg{width:42px;margin-bottom:4px}
+  #examples span,#costs span{font-size:12px}
+  #examples button:last-child,.inputs label:nth-child(3){grid-column:1/-1}
+  #examples button:last-child svg{float:left;margin:6px 12px 0 0}
+  .gallery .row{gap:4px}
+  .data button{font-size:13px;padding:9px 6px}
+  .inputs input{font-size:16px}
+}

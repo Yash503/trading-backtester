@@ -1,0 +1,67 @@
+<!doctype html>
+<title>Ruleline browser smoke test</title>
+<iframe src="index.html" width="1200" height="800"></iframe>
+<script>
+document.querySelector('iframe').onload=function(){
+  const doc=this.contentDocument
+  const el=id=>doc.getElementById(id)
+  el('clear').click()
+  for(const [i,side] of ['buy','sell'].entries()){
+    const dataTransfer=new DataTransfer()
+    el('library').children[i].dispatchEvent(new DragEvent('dragstart',{dataTransfer}))
+    doc.querySelector('.'+side).dispatchEvent(new DragEvent('drop',{dataTransfer}))
+  }
+  el('go').click()
+  if(el('error').textContent||el('report').hidden||!doc.querySelector('tbody tr')||
+     doc.querySelectorAll('polyline').length!==2)throw Error('Backtest failed')
+  const verify=(ok,label)=>{if(!ok)throw Error(label)}
+  for(const i of [1,2,0]){
+    el('mode').selectedIndex=i
+    el('mode').onchange()
+    verify(doc.querySelectorAll('polyline').length===(i?1:2),'chart mode')
+  }
+  el('filter').value='Sell'
+  el('filter').onchange()
+  verify(doc.querySelector('tbody .Sell')&&!doc.querySelector('tbody .Buy'),'filter')
+  const fill=doc.querySelector('tbody button')
+  fill.click()
+  verify(el('readout').textContent.includes(fill.dataset.date),'inspect fill')
+  for(const [i,card] of [...el('examples').children].entries()){
+    card.click()
+    const period=doc.querySelector('.buy input')
+    verify(period.valueAsNumber===[20,5,50,1,1][i],'example')
+    period.value=7
+    period.dispatchEvent(new Event('input'))
+    card.click()
+    verify(doc.querySelector('.buy input').valueAsNumber!==7,'fresh rules')
+    for(const [j,cost] of [...el('costs').children].entries()){
+      cost.click()
+      if(j===4){
+        el('fee').value=2.25
+        el('fee').dispatchEvent(new Event('input',{bubbles:true}))
+      }
+      verify(el('report').hidden&&el('fee').valueAsNumber===[0,0,1,5,2.25][j]&&
+        el('bps').valueAsNumber===[0,1,5,20,20][j],'costs')
+      el('go').click()
+      verify(!el('report').hidden&&doc.querySelector('tbody tr'),'preset run')
+    }
+  }
+  el('reset').click()
+  el('costs').firstChild.click()
+  el('go').click()
+  for(const width of [1440,768,390,320]){
+    this.width=width
+    for(const id of ['build','test']){
+      el(id).click()
+      verify(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth,'overflow at '+width)
+    }
+  }
+  el('start').value=el('end').value
+  el('start').dispatchEvent(new Event('input',{bubbles:true}))
+  verify(el('report').hidden,'stale results')
+  el('go').click()
+  verify(!el('report').hidden&&!doc.querySelector('tbody tr')&&
+    doc.querySelector('circle').getAttribute('fill')==='#64748b','single session')
+  document.body.dataset.passed='yes'
+}
+</script>
